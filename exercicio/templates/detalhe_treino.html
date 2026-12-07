@@ -32,10 +32,12 @@
             </a>
 
             {% if not is_aluno %}
-            <a href="{{ link_whatsapp }}" target="_blank" rel="noopener" class="btn-editar-treino">
-                <i class="fab fa-whatsapp"></i>
-                WhatsApp
-            </a>
+                {% if link_whatsapp %}
+                <a href="{{ link_whatsapp }}" target="_blank" rel="noopener" class="btn-editar-treino">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+                {% endif %}
 
             <a href="{% url 'editar-treino' treino.pk %}" class="btn-editar-treino">
                 <i class="fas fa-pen"></i>

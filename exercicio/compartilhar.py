@@ -12,21 +12,26 @@ def normalizar_telefone(telefone):
     return None
 
 
-def montar_mensagem(treino):
-    linhas = [f'Olá, {treino.aluno.nome}! Segue o seu treino:', '']  # AJUSTAR: nome do campo
-    linhas.append(f'*{treino.nome}*')                                   # AJUSTAR: nome do treino
-    linhas.append('')
-    for item in treino.exerciciotreino_set.select_related('exercicio'):  # AJUSTAR: related_name
+def montar_mensagem(treino, exercicios):
+    linhas = [
+        f'Olá, {treino.aluno.nome}! Segue o seu treino:',
+        '',
+        f'*{treino.nome_treino}*',
+        f'Período: {treino.data_inicio:%d/%m/%Y} a {treino.data_fim:%d/%m/%Y}',
+        '',
+    ]
+    for item in exercicios:
         linhas.append(
-            f'• {item.exercicio.nome}: {item.series}x{item.repeticoes}'  # AJUSTAR: campos
+            f'• {item.exercicio.nome}: {item.series}x{item.repeticoes}, '
+            f'descanso {item.descanso} min, {item.peso_atual} kg'
         )
     linhas.append('')
     linhas.append('Bom treino! 💪')
     return '\n'.join(linhas)
 
 
-def montar_link_whatsapp(treino):
-    numero = normalizar_telefone(treino.aluno.telefone)  # AJUSTAR: campo do telefone
+def montar_link_whatsapp(treino, exercicios):
+    numero = normalizar_telefone(treino.aluno.telefone)
     if not numero:
         return None
-    return f'https://wa.me/{numero}?text={quote(montar_mensagem(treino))}'
+    return f'https://wa.me/{numero}?text={quote(montar_mensagem(treino, exercicios))}'
